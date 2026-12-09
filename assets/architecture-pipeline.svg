@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="100%" height="100%">
+  <defs>
+    <linearGradient id="pipeBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060914"/>
+      <stop offset="100%" stop-color="#0b1228"/>
+    </linearGradient>
+    <linearGradient id="cyanBox" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#083344" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="violetBox" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2e1065" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="pinkBox" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#500724" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.9"/>
+    </linearGradient>
+    <filter id="pGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="360" rx="18" fill="url(#pipeBg)" stroke="#334155" stroke-width="1.5"/>
+
+  <text x="600" y="34" text-anchor="middle" font-family="'Segoe UI', Inter, sans-serif" font-size="14" font-weight="700" fill="#67e8f9" letter-spacing="1.5">
+    LIVE DUAL-STACK PACKET ROUTING &amp; PRE-WARMED /64 HOT-SWAP PIPELINE
+  </text>
+
+  <!-- Wire Paths -->
+  <g fill="none" stroke-width="2.2">
+    <!-- Client -> Single Port -->
+    <path id="pClient" d="M 225 185 H 310" stroke="#38bdf8" stroke-opacity="0.45"/>
+    <!-- Single Port -> IPv6 Lane (Top) -->
+    <path id="pToV6" d="M 520 160 C 575 160, 575 105, 635 105" stroke="#22d3ee" stroke-opacity="0.5"/>
+    <!-- Single Port -> WARP Lane (Bottom) -->
+    <path id="pToV4" d="M 520 210 C 575 210, 575 268, 635 268" stroke="#ec4899" stroke-opacity="0.5"/>
+    <!-- V6 Pool -> Internet -->
+    <path id="pV6Out" d="M 905 105 H 980" stroke="#10b981" stroke-opacity="0.55"/>
+    <!-- WARP -> Internet -->
+    <path id="pV4Out" d="M 905 268 H 980" stroke="#f472b6" stroke-opacity="0.55"/>
+  </g>
+
+  <!-- Animated Data Packets -->
+  <circle r="4.5" fill="#38bdf8" filter="url(#pGlow)">
+    <animateMotion dur="1.4s" repeatCount="indefinite" path="M 225 185 H 310"/>
+  </circle>
+  <circle r="4.5" fill="#22d3ee" filter="url(#pGlow)">
+    <animateMotion dur="1.8s" repeatCount="indefinite" path="M 520 160 C 575 160, 575 105, 635 105"/>
+  </circle>
+  <circle r="4.5" fill="#ec4899" filter="url(#pGlow)">
+    <animateMotion dur="2.3s" repeatCount="indefinite" path="M 520 210 C 575 210, 575 268, 635 268"/>
+  </circle>
+  <circle r="4.5" fill="#34d399" filter="url(#pGlow)">
+    <animateMotion dur="1.3s" repeatCount="indefinite" path="M 905 105 H 980"/>
+  </circle>
+  <circle r="4.5" fill="#f472b6" filter="url(#pGlow)">
+    <animateMotion dur="1.6s" repeatCount="indefinite" path="M 905 268 H 980"/>
+  </circle>
+
+  <!-- Node 1: Clients -->
+  <g font-family="'Segoe UI', Inter, sans-serif">
+    <rect x="28" y="130" width="197" height="110" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.5"/>
+    <text x="126" y="160" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">Antidetect Browser</text>
+    <text x="126" y="182" text-anchor="middle" fill="#94a3b8" font-size="12">AdsPower / GoLogin / GPM</text>
+    <rect x="46" y="197" width="160" height="26" rx="6" fill="#1e293b"/>
+    <text x="126" y="214" text-anchor="middle" fill="#67e8f9" font-size="11.5" font-weight="600">+ Windows System Proxy</text>
+
+    <!-- Node 2: Single Port Multiplexer -->
+    <rect x="310" y="122" width="210" height="126" rx="14" fill="url(#violetBox)" stroke="#a855f7" stroke-width="1.6"/>
+    <text x="415" y="152" text-anchor="middle" fill="#e9d5ff" font-size="14" font-weight="700">Single-Port Proxy</text>
+    <text x="415" y="172" text-anchor="middle" font-family="Consolas, monospace" fill="#22d3ee" font-size="13" font-weight="700">127.0.0.1:10808</text>
+    <text x="415" y="194" text-anchor="middle" fill="#cbd5e1" font-size="11.5">1-Byte Peek: 0x05 &#x2192; SOCKS5</text>
+    <text x="415" y="212" text-anchor="middle" fill="#cbd5e1" font-size="11.5">Else &#x2192; HTTP / HTTPS CONNECT</text>
+    <text x="415" y="232" text-anchor="middle" fill="#fcd34d" font-size="11" font-weight="700">Kill-Switch + Loopback Guard</text>
+
+    <!-- Node 3A: Pre-Warmed IPv6 Pool -->
+    <rect x="635" y="54" width="270" height="104" rx="14" fill="url(#cyanBox)" stroke="#22d3ee" stroke-width="1.6"/>
+    <text x="770" y="80" text-anchor="middle" fill="#a5f3fc" font-size="13.5" font-weight="700">AAAA Target &#x2192; Pre-Warmed /64 Pool</text>
+    <text x="770" y="100" text-anchor="middle" fill="#cbd5e1" font-size="11.5">3&#xD7; DAD-Preferred IPs (skipassource=true)</text>
+    <text x="770" y="119" text-anchor="middle" fill="#6ee7b7" font-size="11.5" font-weight="600">0ms Atomic Swap Every 5s + OTP Lock</text>
+    <text x="770" y="139" text-anchor="middle" fill="#94a3b8" font-size="11">Smart Drain (1.2s idle) &#x2192; 50k Burned Ring</text>
+
+    <!-- Node 3B: Cloudflare WARP IPv4 Cloak -->
+    <rect x="635" y="216" width="270" height="104" rx="14" fill="url(#pinkBox)" stroke="#ec4899" stroke-width="1.6"/>
+    <text x="770" y="242" text-anchor="middle" fill="#fbcfe8" font-size="13.5" font-weight="700">IPv4-Only Target &#x2192; WARP Cloak</text>
+    <text x="770" y="263" text-anchor="middle" font-family="Consolas, monospace" fill="#f472b6" font-size="12" font-weight="700">SOCKS5 Chain 127.0.0.1:40000</text>
+    <text x="770" y="283" text-anchor="middle" fill="#cbd5e1" font-size="11.5">Masks Home Wi-Fi IPv4 Completely</text>
+    <text x="770" y="302" text-anchor="middle" fill="#94a3b8" font-size="11">Modes: WARP (Default) | Direct | Strict Block</text>
+
+    <!-- Node 4A: Clean Residential IPv6 Egress -->
+    <rect x="980" y="62" width="192" height="88" rx="14" fill="#064e3b" fill-opacity="0.55" stroke="#10b981" stroke-width="1.6"/>
+    <text x="1076" y="92" text-anchor="middle" fill="#6ee7b7" font-size="13.5" font-weight="700">Clean ISP IPv6</text>
+    <text x="1076" y="112" text-anchor="middle" font-family="Consolas, monospace" fill="#ecfdf5" font-size="11.5">2405:4802:.../64</text>
+    <text x="1076" y="132" text-anchor="middle" fill="#a7f3d0" font-size="11">100% Residential ($0)</text>
+
+    <!-- Node 4B: Masked IPv4 Egress -->
+    <rect x="980" y="224" width="192" height="88" rx="14" fill="#3b0764" fill-opacity="0.55" stroke="#e879f9" stroke-width="1.6"/>
+    <text x="1076" y="254" text-anchor="middle" fill="#f5d0fe" font-size="13.5" font-weight="700">Cloudflare Egress</text>
+    <text x="1076" y="274" text-anchor="middle" font-family="Consolas, monospace" fill="#fae8ff" font-size="11.5">104.28.x.x (AS13335)</text>
+    <text x="1076" y="294" text-anchor="middle" fill="#e9d5ff" font-size="11">Zero Home IPv4 Leak</text>
+  </g>
+</svg>

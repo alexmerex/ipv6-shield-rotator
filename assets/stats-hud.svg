@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 165" width="100%" height="100%">
+  <defs>
+    <linearGradient id="c1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#083344"/><stop offset="100%" stop-color="#090d1c"/>
+    </linearGradient>
+    <linearGradient id="c2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2e1065"/><stop offset="100%" stop-color="#090d1c"/>
+    </linearGradient>
+    <linearGradient id="c3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#500724"/><stop offset="100%" stop-color="#090d1c"/>
+    </linearGradient>
+    <linearGradient id="c4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#064e3b"/><stop offset="100%" stop-color="#090d1c"/>
+    </linearGradient>
+    <filter id="hGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <g font-family="'Segoe UI', Inter, system-ui, sans-serif">
+    <!-- Card 1 -->
+    <g transform="translate(8, 10)">
+      <rect width="282" height="145" rx="16" fill="url(#c1)" stroke="#22d3ee" stroke-width="1.6">
+        <animate attributeName="stroke-opacity" values="0.45;1;0.45" dur="3.2s" repeatCount="indefinite"/>
+      </rect>
+      <text x="24" y="42" fill="#67e8f9" font-size="11.5" font-weight="700" letter-spacing="1.2">FREE /64 ADDRESS SPACE</text>
+      <text x="24" y="92" fill="#22d3ee" font-size="38" font-weight="800" filter="url(#hGlow)">18.4 &#xD7; 10&#xB9;&#x2078;</text>
+      <text x="24" y="122" fill="#cbd5e1" font-size="12.5" font-weight="500">IPv6 Dân cư thật trên 1 Wi-Fi ($0)</text>
+    </g>
+
+    <!-- Card 2 -->
+    <g transform="translate(308, 10)">
+      <rect width="282" height="145" rx="16" fill="url(#c2)" stroke="#a855f7" stroke-width="1.6">
+        <animate attributeName="stroke-opacity" values="1;0.45;1" dur="3.2s" repeatCount="indefinite"/>
+      </rect>
+      <text x="24" y="42" fill="#d8b4fe" font-size="11.5" font-weight="700" letter-spacing="1.2">PRE-WARMED HOT-SWAP</text>
+      <text x="24" y="92" fill="#c084fc" font-size="38" font-weight="800" filter="url(#hGlow)">0.0 ms</text>
+      <text x="24" y="122" fill="#cbd5e1" font-size="12.5" font-weight="500">Hoán đổi nguyên tử mỗi 5s (Zero Drop)</text>
+    </g>
+
+    <!-- Card 3 -->
+    <g transform="translate(608, 10)">
+      <rect width="282" height="145" rx="16" fill="url(#c3)" stroke="#ec4899" stroke-width="1.6">
+        <animate attributeName="stroke-opacity" values="0.45;1;0.45" dur="2.8s" repeatCount="indefinite"/>
+      </rect>
+      <text x="24" y="42" fill="#f9a8d4" font-size="11.5" font-weight="700" letter-spacing="1.2">1-BYTE AUTO-MULTIPLEX</text>
+      <text x="24" y="92" fill="#f472b6" font-size="36" font-weight="800" filter="url(#hGlow)">:10808</text>
+      <text x="24" y="122" fill="#cbd5e1" font-size="12.5" font-weight="500">HTTP + HTTPS + SOCKS5 chung 1 cổng</text>
+    </g>
+
+    <!-- Card 4 -->
+    <g transform="translate(908, 10)">
+      <rect width="284" height="145" rx="16" fill="url(#c4)" stroke="#10b981" stroke-width="1.6">
+        <animate attributeName="stroke-opacity" values="1;0.45;1" dur="2.8s" repeatCount="indefinite"/>
+      </rect>
+      <text x="24" y="42" fill="#6ee7b7" font-size="11.5" font-weight="700" letter-spacing="1.2">AUTOMATED VERIFICATION</text>
+      <text x="24" y="92" fill="#34d399" font-size="36" font-weight="800" filter="url(#hGlow)">34 / 34 &#x2713;</text>
+      <text x="24" y="122" fill="#cbd5e1" font-size="12.5" font-weight="500">Unit, Protocol, Security &amp; Watchdog</text>
+    </g>
+  </g>
+</svg>
